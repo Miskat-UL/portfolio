@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Every value here becomes a Tailwind utility:
+ *   --color-ink      -> text-ink, bg-ink, border-ink
+ *   --font-display   -> font-display
+ * Change a value here and it updates everywhere. See docs/STYLING.md.
+ */
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink: #15161a;
+  --color-muted: #6b6f7b;
+  --color-line: #e6e6e9;
+  --color-accent: #3b5bf0;
+  --color-accent-soft: #6b7cff;
+  --color-tint: #eef1fd;
+  --color-tint-line: #dde2f7;
+  --color-online: #4ade80;
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchored sections from hiding under the sticky header. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-soft/25;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
